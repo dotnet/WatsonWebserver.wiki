@@ -2,7 +2,7 @@ Using SSL with Watson on Windows requires that the certificate be installed in t
 
 Once the certificate has been imported, double click the certificate (from within MMC) and go to the 'Details' tab to retrieve the certificate thumbprint.
 
-Copy this value and paste it into Notepad.
+Copy this value and paste it into Notepad.![Certificate Manager](https://github.com/jchristn/WatsonWebserver/blob/master/assets/certmgr.png)
 
 ## VERY IMPORTANT
 
