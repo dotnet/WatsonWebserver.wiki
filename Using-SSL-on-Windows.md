@@ -16,4 +16,59 @@ C:\> netsh http add sslcert ipport:192.168.1.10:443 certhash=thumbprint appid=00
 
 Replace ```192.168.1.10:443``` with the IP and port you are using.  The appid value is arbitrary and any GUID will do.  
 
+
+## Verify Certificate Installation
+
+From the Command Prompt, type ```netsh http show sslcert``` to verify that your certificate is installed.  THe output will appear as follows:
+```
+C:\Users\Administrator>netsh http show sslcert
+
+SSL Certificate bindings:
+-------------------------
+
+    IP:port                      : 0.0.0.0:443
+    Certificate Hash             : d0013e91aab93f437a4443b13e6d18bd60f0279c
+    Application ID               : {00112233-4455-6677-8899-aabbccddeeff}
+    Certificate Store Name       : (null)
+    Verify Client Certificate Revocation : Enabled
+    Verify Revocation Using Cached Client Certificate Only : Disabled
+    Usage Check                  : Enabled
+    Revocation Freshness Time    : 0
+    URL Retrieval Timeout        : 0
+    Ctl Identifier               : (null)
+    Ctl Store Name               : (null)
+    DS Mapper Usage              : Disabled
+    Negotiate Client Certificate : Disabled
+```
+
+## Check for Existing Bindings
+
+If a binding exists for the port which you wish to use, you must first delete it.  Check your existing bindings using:
+
+```
+C:\Users\Administrator>netsh http show urlacl
+
+URL Reservations:
+-----------------
+    Reserved URL            : https://host.domain.com:443/
+        User: \Everyone
+            Listen: Yes
+            Delegate: No
+            SDDL: D:(A;;GX;;;WD)
+```
+
+To delete a pre-existing binding, use:
+
+```
+C:\Users\Administrator> netsh http delete urlacl url=https://host.domain.com:443/
+```
+
+## Add the Binding
+
+Now add the binding.  It is generally best to use a specific hostname in the URL rather than ```+``` or ```*```.  
+
+```
+C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ user=everyone listen=yes
+```
+
 A helpful article on Stack Overflow related to this process can be found here: https://stackoverflow.com/questions/779228/the-parameter-is-incorrect-error-using-netsh-http-add-sslcert
