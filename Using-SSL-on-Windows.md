@@ -11,7 +11,7 @@ When copying from the Certificate Manager window into Notepad, there is often a 
 Next, you will need to use the ```netsh``` command to associate the certificate with the port upon which Watson is listening.  
 
 ```
-C:\> netsh http add sslcert ipport:192.168.1.10:443 certhash=thumbprint appid=00000000-0000-0000-0000-000000000000 certstore=My
+C:\> netsh http add sslcert ipport="192.168.1.10:443= certhash=thumbprint appid="{00000000-0000-0000-0000-000000000000}" certstore=My
 ```
 
 Replace ```192.168.1.10:443``` with the IP and port you are using.  The appid value is arbitrary and any GUID will do.  
