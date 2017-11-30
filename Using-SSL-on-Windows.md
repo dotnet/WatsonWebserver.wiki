@@ -72,3 +72,9 @@ C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ u
 ```
 
 A helpful article on Stack Overflow related to this process can be found here: https://stackoverflow.com/questions/779228/the-parameter-is-incorrect-error-using-netsh-http-add-sslcert
+
+If you see 503 errors:
+https://stackoverflow.com/questions/26412602/httplistener-server-returns-an-error-503-server-unavailable
+https://stackoverflow.com/questions/8142396/what-causes-a-httplistener-http-503-error
+
+Also be sure to set your listener hostname when starting Watson to either the exact hostname used above, or ```+```
