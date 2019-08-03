@@ -26,6 +26,8 @@ public bool ResponseSent(string ip, int port, string method, string url, int sta
 
 # Assigning your Callbacks
 
+Assign the callbacks to your method.
+
 ```
 using WatsonWebserver;
 Server server = new Server("127.0.0.1", 9000, false, RequestReceived);
