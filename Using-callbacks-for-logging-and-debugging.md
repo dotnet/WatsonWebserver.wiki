@@ -1,6 +1,6 @@
 Watson includes a series of callbacks that can be added for logging and debugging purposes.  Refer to the ```Test.Events``` package for an example implementation.
 
-# List of Callbacks
+## List of Callbacks
 
 All callbacks must return ```true```.
 
@@ -12,7 +12,7 @@ All callbacks must return ```true```.
 - ServerStopped() - specifies that the server was stopped
 - ServerDisposed() - specifies that the server was disposed
 
-# Defining your Callbacks
+## Defining your Callbacks
 
 Define your callbacks as method within your code.  For example:
 
@@ -24,7 +24,7 @@ public bool ResponseSent(string ip, int port, string method, string url, int sta
 }
 ```
 
-# Assigning your Callbacks
+## Assigning your Callbacks
 
 Assign the callbacks to your method.
 
