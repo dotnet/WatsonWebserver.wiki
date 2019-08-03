@@ -1,13 +1,13 @@
 Several options exist to verify that Watson Webserver is operational.
 
-# From Within Your Code
+## From Within Your Code
 Use the ```Server.IsListening``` property.
 ```
 Server s = new Server("127.0.0.1", 9000, false, DefaultRequestHandler);
 Console.WriteLine(s.IsListening);
 ```
 
-# Using Netstat
+## Using Netstat
 From Windows Command Prompt, Linux Terminal, or Mac OSX terminal, use one of the following.  In this example, Watson was started on port 9000.  
 ```
 Windows
@@ -18,7 +18,7 @@ Linux/Mac
 $ netstat -ano | grep ":9000"
 ```
 
-# Using a Pre-Defined Request Handler
+## Using a Pre-Defined Request Handler
 It is often helpful to define a static route for a well-known URL such as ```/loopback``` that will always return status 200 in the event that the server is running.  This is often needed in environments with front-end loadbalancers which will use such an API for a healthcheck.
 ```
 Server s = new Server("127.0.0.1", 9000, false, DefaultRequestHandler);
