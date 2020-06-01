@@ -8,15 +8,15 @@ Copy this value and paste it into Notepad.![Certificate Manager](https://github.
 
 You MUST use certificates installed in the Computer account and not the User account.
 
-When copying from the Certificate Manager window into Notepad, there is often a special character, hidden from view, that is pasted into Notepad, that will cause you trouble.  Be sure to delete the first character in Notepad, backspace to the beginning of the line, and re-type the first character.  Remove all spaces in the thumbprint.
+When copying from the Certificate Manager window into Notepad, there is often a special character, hidden from view, that is pasted into Notepad, that will cause you trouble.  As a result, I like to manually type in the first two characters and the last two characters, paste in the rest (after copying from the ```Thumbprint``` in the properties window), and then removing all whitespace.  
 
 Next, you will need to use the ```netsh``` command to associate the certificate with the port upon which Watson is listening.  
 
 ```
-C:\> netsh http add sslcert ipport="192.168.1.10:443" certhash=thumbprint appid="{00000000-0000-0000-0000-000000000000}" certstore=My
+C:\> netsh http add sslcert ipport="0.0.0.0:443" certhash="[thumbprint]" appid="{00000000-0000-0000-0000-000000000000}" certstore=My
 ```
 
-Replace ```192.168.1.10:443``` with the IP and port you are using.  The appid value is arbitrary and any GUID will do.  
+If you supply ```0.0.0.0``` it will allow the request to come in on any IP address.  Replace ```0.0.0.0:443``` with the IP and port you are using if necessary.  Replace ```[thumbprint]``` with the actual certificate thumbprint.  The appid value is arbitrary and any GUID will do.  
 
 
 ## Verify Certificate Installation
@@ -67,7 +67,7 @@ C:\Users\Administrator> netsh http delete urlacl url=https://host.domain.com:443
 
 ## Add the Binding
 
-Now add the binding.  It is generally best to use a specific hostname in the URL rather than ```+``` or ```*```.  
+Now add the binding.  It is generally best to use a specific hostname in the URL rather than ```+```.  
 
 ```
 C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ user=everyone listen=yes
