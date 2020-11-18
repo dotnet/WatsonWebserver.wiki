@@ -2,7 +2,7 @@ Several options exist to verify that Watson Webserver is operational.
 
 ## From Within Your Code
 Use the ```Server.IsListening``` property.
-```
+```csharp
 Server s = new Server("127.0.0.1", 8080, false, DefaultRoute);
 s.Start();
 Console.WriteLine(s.IsListening);
@@ -21,7 +21,7 @@ $ netstat -ano | grep ":8080"
 
 ## Using a Pre-Defined Request Handler
 It is often helpful to define a static route for a well-known URL such as ```/loopback``` that will always return status 200 in the event that the server is running.  This is often needed in environments with front-end loadbalancers which will use such an API for a healthcheck.
-```
+```csharp
 Server s = new Server("127.0.0.1", 8080, false, DefaultRoute);
 s.Start();
 
