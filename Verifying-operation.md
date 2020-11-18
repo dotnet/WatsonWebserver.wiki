@@ -9,7 +9,7 @@ Console.WriteLine(s.IsListening);
 ```
 
 ## Using Netstat
-From Windows Command Prompt, Linux Terminal, or Mac OSX terminal, use one of the following.  In this example, Watson was started on port 9000.  
+From Windows Command Prompt, Linux Terminal, or Mac OSX terminal, use one of the following.  In this example, Watson was started on port 8080.  
 ```
 Windows
 C:\>netstat -ano | findstr ":8080"
