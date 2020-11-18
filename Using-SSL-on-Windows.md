@@ -1,3 +1,19 @@
+## Enabling SSL
+
+To enable SSL, set the ```bool ssl``` to ```true``` in the constructor.
+
+```csharp
+Server s = new Server("127.0.0.1", 8080, true, DefaultRoute);
+s.Start();
+```
+
+Alternatively, set the ```Enable``` parameter of ```Ssl``` to ```true``` before calling ```Start()```.
+
+```csharp
+s.Settings.Ssl.Enable = true;
+s.Start();
+```
+
 Using SSL with Watson on Windows requires that the certificate be installed in the Windows Certificate Manager MMC snap-in.  It is easiest to use IIS to generate your CSR, and then once you have your certificate and private key, import the certificate and private key into the Computer Account certificate store.  
 
 Once the certificate has been imported, double click the certificate (from within MMC) and go to the 'Details' tab to retrieve the certificate thumbprint.
